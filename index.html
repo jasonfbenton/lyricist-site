@@ -3,22 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lyricist</title>
+<title>Lyricist: Synced Lyrics for Any Song</title>
+<meta name="description" content="Lyricist hears the song playing around you and shows its lyrics in time with the music. Join the beta on TestFlight.">
+<meta property="og:title" content="Lyricist: synced lyrics for any song">
+<meta property="og:description" content="Hear it, see the words. Join the Lyricist beta for iPhone and iPad.">
+<meta property="og:image" content="https://jasonfbenton.github.io/lyricist-site/images/intro.jpg">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
 <style>
-  :root { --text: #1c1b29; --muted: #5d5a73; --accent: #4b3fd6; --bg: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --text: #eceaf7; --muted: #a8a5bd; --accent: #8c82f5; --bg: #121119; } }
+  :root {
+    --bg: #ffffff; --text: #1c1b29; --muted: #5d5a73; --accent: #4b3fd6; --accent-2: #6a5ff0;
+    --gold: #f5b83d; --card: #f4f3fb; --hero-text: #ffffff; --frame: #17161f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121119; --text: #eceaf7; --muted: #a8a5bd; --accent: #8c82f5; --accent-2: #a79ff8; --card: #1d1b28; --frame: #000; }
+  }
+  * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 64px 20px; text-align: center; }
-  h1 { font-size: 40px; margin: 0 0 8px; }
-  p { color: var(--muted); margin: 0 0 28px; }
-  nav a { color: var(--accent); margin: 0 12px; font-weight: 600; text-decoration: none; }
+  a { color: var(--accent); }
+  img { display: block; max-width: 100%; }
+
+  /* Hero */
+  .hero { background: linear-gradient(160deg, #4b3fd6 0%, #2c2390 70%, #1d176a 100%); color: var(--hero-text); overflow: hidden; }
+  .hero-inner { max-width: 1040px; margin: 0 auto; padding: 56px 20px 0; display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: end; }
+  .hero-copy { padding-bottom: 64px; }
+  .app-id { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .app-id img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .app-id span { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  h1 { font-size: clamp(36px, 6vw, 54px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.5px; }
+  .hero p.lede { font-size: 20px; opacity: .9; margin: 0 0 28px; max-width: 30em; }
+  .cta { display: inline-block; background: var(--gold); color: #1c1b29; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-size: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .cta:hover { filter: brightness(1.05); }
+  .hero small { display: block; margin-top: 14px; opacity: .75; font-size: 14px; }
+  .hero-phones { display: flex; gap: 18px; justify-content: center; align-items: flex-end; }
+  .hero-phones .phone { width: 46%; margin-bottom: -60px; }
+  .hero-phones .phone:first-child { transform: translateY(-36px); }
+
+  /* Phone frames */
+  .phone { border-radius: 34px; overflow: hidden; border: 7px solid var(--frame); box-shadow: 0 18px 50px rgba(20,16,60,.35); background: var(--frame); }
+  .phone img { width: 100%; height: auto; }
+  .tablet { border-radius: 22px; overflow: hidden; border: 9px solid var(--frame); box-shadow: 0 18px 50px rgba(20,16,60,.3); background: var(--frame); }
+
+  /* Sections */
+  main { max-width: 1040px; margin: 0 auto; padding: 110px 20px 40px; }
+  section { margin: 0 0 88px; }
+  h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.3px; }
+  .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; font-size: 13px; margin: 0 0 8px; }
+  .section-lede { color: var(--muted); font-size: 18px; margin: 0 0 36px; max-width: 36em; }
+
+  .feature { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; margin: 0 0 64px; }
+  .feature:nth-child(even) { grid-template-columns: 1fr 300px; }
+  .feature:nth-child(even) .phone { order: 2; }
+  .feature h3 { font-size: 26px; margin: 0 0 10px; }
+  .feature p { color: var(--muted); margin: 0 0 12px; }
+  .feature ul { color: var(--muted); padding-left: 20px; margin: 0; }
+  .feature li { margin: 4px 0; }
+  .feature li strong { color: var(--text); }
+
+  .ipad-wrap { margin-top: 8px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: step; }
+  .step { background: var(--card); border-radius: 18px; padding: 22px 22px 20px; }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  .note { background: var(--card); border-radius: 18px; padding: 22px 24px; }
+  .note p { margin: 0 0 8px; }
+  .note p:last-child { margin: 0; }
+
+  footer { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(127,127,160,.25); }
+  footer nav a { margin-right: 18px; font-weight: 600; }
+  footer p { margin: 12px 0 0; }
+
+  @media (max-width: 760px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: 40px; }
+    .hero-copy { padding-bottom: 8px; }
+    .hero-phones .phone { width: 44%; margin-bottom: -50px; }
+    main { padding-top: 90px; }
+    .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+    .feature .phone, .feature:nth-child(even) .phone { order: 0; width: 72%; max-width: 300px; margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="app-id"><img src="images/icon.png" alt=""><span>Lyricist</span></div>
+      <h1>Hear it.<br>See the words.</h1>
+      <p class="lede">Lyricist hears the song playing around you and shows its lyrics in time with the music, line by line. Made for record nights, road trips and sing-alongs.</p>
+      <a class="cta" href="#join">Join the beta</a>
+      <small>Free on TestFlight · iPhone and iPad</small>
+    </div>
+    <div class="hero-phones">
+      <div class="phone"><img src="images/intro.jpg" alt="Lyricist opening, with album covers from recently heard songs"></div>
+      <div class="phone"><img src="images/now-playing.jpg" alt="Lyrics following along with the song playing"></div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>Lyricist</h1>
-  <p>Recognizes the song playing around you and shows its lyrics in time with the music.</p>
-  <nav><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a></nav>
+  <section>
+    <p class="eyebrow">What it does</p>
+    <h2>Tap once, and the lyrics follow the music</h2>
+    <p class="section-lede">Put on a record, turn up the radio, or play anything on a speaker. Lyricist recognizes the song and keeps the lyrics in sync as it plays.</p>
+
+    <div class="feature">
+      <div class="phone"><img src="images/now-playing.jpg" alt="Now playing screen with synced lyrics" loading="lazy"></div>
+      <div>
+        <h3>Synced lyrics</h3>
+        <p>The line being sung is highlighted, and the lyrics scroll on their own.</p>
+        <ul>
+          <li><strong>Stays in sync</strong> through pauses and skips.</li>
+          <li><strong>Scroll back</strong> any time, then tap Resume Auto-Scroll to catch up.</li>
+          <li><strong>Turn the mic off</strong> and the lyrics keep going.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/stage.jpg" alt="Stage Mode with big lyrics" loading="lazy"></div>
+      <div>
+        <h3>Stage Mode</h3>
+        <p>Big, bold lyrics you can read from across the room. Prop up a phone or an iPad and everyone can sing along.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/album.jpg" alt="Album tracklist with a Discogs In your collection badge" loading="lazy"></div>
+      <div>
+        <h3>Made for whole albums</h3>
+        <p>Lyricist keeps listening between tracks and picks up the next song by itself.</p>
+        <ul>
+          <li><strong>Album, side and track:</strong> see where you are on the record, with the full tracklist.</li>
+          <li><strong>Discogs:</strong> connect your account to see "In your collection" or "On your wantlist" when one of your records is playing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/library.jpg" alt="Library of recently identified songs" loading="lazy"></div>
+      <div>
+        <h3>Everything you've heard</h3>
+        <p>Every song you identify is saved with its lyrics, so you can read them again later, even offline. Favorite the ones you love and open them in Apple Music, Spotify or YouTube Music.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="phone"><img src="images/listen.jpg" alt="Listen screen with Recently Heard albums" loading="lazy"></div>
+      <div>
+        <h3>Right where you left off</h3>
+        <p>Your recent songs are one tap away on the Listen screen. And when the app opens, your own album covers come along for the ride.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">On iPad</p>
+    <h2>Even better on a bigger screen</h2>
+    <p class="section-lede">Turn an iPad sideways for the album and tracklist on one side and lyrics on the other.</p>
+    <div class="tablet ipad-wrap"><img src="images/ipad.jpg" alt="Lyricist on iPad, album on the left and lyrics on the right" loading="lazy"></div>
+  </section>
+
+  <section id="join">
+    <p class="eyebrow">Try it</p>
+    <h2>Join the beta</h2>
+    <p class="section-lede">Lyricist is in testing through Apple's TestFlight app. It's free, and takes about a minute.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Get TestFlight</h3>
+        <p>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store on your iPhone or iPad.</p>
+      </div>
+      <div class="step">
+        <h3>Ask for an invite</h3>
+        <p><a href="mailto:jasonfbenton@gmail.com?subject=Lyricist%20beta%20invite">Email Jason</a> with the address you use for your Apple Account, and you'll get an invitation.</p>
+      </div>
+      <div class="step">
+        <h3>Install Lyricist</h3>
+        <p>Open the invitation, tap Accept, then Install in TestFlight.</p>
+      </div>
+      <div class="step">
+        <h3>Play something</h3>
+        <p>Tap the big Listen button near some music and allow the microphone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">
+      <p><strong>Feedback makes it better.</strong> Take a screenshot in the app and share it with TestFlight, or just reply to the invite email. Songs it missed, lyrics that drifted, anything confusing: it all helps.</p>
+      <p><strong>Private by design.</strong> The microphone is only used to recognize songs, and audio is never saved. Your history stays on your device. <a href="privacy-policy.html">Privacy policy</a></p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <nav><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="mailto:jasonfbenton@gmail.com">Contact</a></nav>
+  <p>Song recognition by Shazam. Lyrics from LRCLIB. Album details from MusicBrainz. Lyrics screens above show a demo song.</p>
+  <p>This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC.</p>
+</footer>
+
 </body>
 </html>
