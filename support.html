@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyricist Support</title>
+<style>
+  :root { --text: #1c1b29; --muted: #5d5a73; --accent: #4b3fd6; --bg: #ffffff; --card: #f4f3fb; }
+  @media (prefers-color-scheme: dark) { :root { --text: #eceaf7; --muted: #a8a5bd; --accent: #8c82f5; --bg: #121119; --card: #1d1b28; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 28px; }
+  details { background: var(--card); border-radius: 14px; padding: 14px 18px; margin: 10px 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { margin: 10px 0 2px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lyricist Support</h1>
+  <p class="lede">Lyricist recognizes the song playing near you and shows its lyrics in time with the music.</p>
+
+  <details open>
+    <summary>Lyricist says "No Match Found"</summary>
+    <p>Move closer to the speaker or turn the music up, then try again. Songs need to be playing out loud nearby; Lyricist can't hear music playing through headphones.</p>
+  </details>
+
+  <details>
+    <summary>The lyrics are out of sync</summary>
+    <p>Keep the mic on (the purple mic button): Lyricist re-checks the song every few seconds and corrects the timing. Some songs have lyrics timed for a different version (a remaster or radio edit), which can be slightly off.</p>
+  </details>
+
+  <details>
+    <summary>There are no lyrics for a song</summary>
+    <p>Lyrics come from LRCLIB, a community lyrics database. If a song isn't there yet, Lyricist shows "No Lyrics". Instrumental tracks are shown as instrumental.</p>
+  </details>
+
+  <details>
+    <summary>Lyricist keeps listening between songs</summary>
+    <p>That's on purpose, so it can follow along through a whole album. It turns the mic off after a while with nothing recognized; change how long in Settings → Turn Off Mic.</p>
+  </details>
+
+  <details>
+    <summary>Discogs doesn't show "In your collection"</summary>
+    <p>Open Settings → Discogs and check you're connected. The first time, Lyricist saves your records' tracklists in the background, which takes a few minutes for a large collection; keep the app open until "Tracklists saved" shows your full count. Tap Update Now after adding records on Discogs.</p>
+  </details>
+
+  <details>
+    <summary>Microphone access</summary>
+    <p>If you said no to microphone access, turn it on in the iPhone Settings app → Lyricist → Microphone. The microphone is only used to recognize songs, and audio is never saved. See the <a href="privacy-policy.html">privacy policy</a>.</p>
+  </details>
+
+  <h2>Contact</h2>
+  <p>Questions or feedback? Email <a href="mailto:jasonfbenton@gmail.com">jasonfbenton@gmail.com</a>.</p>
+</main>
+</body>
+</html>
